@@ -1,0 +1,20 @@
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header" (keydown.escape)="closeMenu()">
+  <a href="#home" class="brand" aria-label="Elikamimos Ateliê — início" (click)="activate('home')">Elikamimos</a>
+
+  <button
+    #menuButton
+    type="button"
+    class="menu-button"
+    [attr.aria-expanded]="menuOpen"
+    aria-controls="site-nav"
+    (click)="toggleMenu()"
+  >{{ menuOpen ? 'Fechar' : 'Menu' }}</button>
+
+  <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen" aria-label="Seções">
+    <a href="#home" [class.is-active]="active === 'home'" [attr.aria-current]="active === 'home' ? 'true' : null" (click)="activate('home')">Início</a>
+    <a href="#sobre" [class.is-active]="active === 'sobre'" [attr.aria-current]="active === 'sobre' ? 'true' : null" (click)="activate('sobre')">Sobre</a>
+    <a href="#catalogo" [class.is-active]="active === 'catalogo'" [attr.aria-current]="active === 'catalogo' ? 'true' : null" (click)="activate('catalogo')">Catálogo</a>
+  </nav>
+</header>

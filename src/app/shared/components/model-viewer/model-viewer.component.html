@@ -1,0 +1,5 @@
+<div #container class="model-viewer-container" aria-live="polite">
+  @if (fallbackVisible && currentModel) {
+    <img class="model-fallback" [src]="currentModel.fallback" [alt]="currentModel.alt" />
+  }
+</div>

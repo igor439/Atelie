@@ -1,0 +1,44 @@
+<section id="catalogo" class="studio-catalog" tabindex="-1">
+  <div class="studio-catalog-layout">
+    <div class="studio-catalog-main">
+      <h1>{{ categoryLabel[category] }}</h1>
+      @if (visible.length > 0) {
+        <ul class="studio-pieces">
+          @for (piece of visible; track piece.name) {
+            <li>
+              <article>
+                <img [src]="piece.image" [alt]="'Boneca ' + piece.name" width="320" height="480">
+                <div class="studio-piece-copy">
+                  <h2>{{ piece.name }}</h2>
+                  <p>{{ piece.description }}</p>
+                  <a [href]="orderLink(piece.name)" target="_blank" rel="noreferrer">Encomendar →</a>
+                </div>
+              </article>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="studio-empty">
+          <p class="studio-empty-title">Em breve por aqui.</p>
+          <p>Estamos fotografando as peças. Enquanto isso, peça a sua sob encomenda.</p>
+          <a [href]="orderLink(categoryLabel[category])" target="_blank" rel="noreferrer">
+            Encomendar {{ categoryLabel[category].toLowerCase() }}
+          </a>
+        </div>
+      }
+    </div>
+    <nav aria-label="Categorias">
+      <ul>
+        @for (item of categories; track item) {
+          <li>
+            <button
+              type="button"
+              [attr.aria-current]="item === category ? 'true' : null"
+              (click)="select(item)"
+            >{{ categoryLabel[item] }}</button>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</section>
